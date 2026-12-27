@@ -1,0 +1,1802 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="frosted">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#06080F" id="metaThemeColor" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Hamyon" />
+  <title>Hamyon — Shaxsiy Moliya</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <!-- Inter & Newsreader Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,600;6..72,700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: ['selector', '[data-theme="frosted"], [data-theme="cyber"], [data-theme="oled"]'],
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS — 5 EXPLORATION STYLES
+       ========================================================================= */
+    :root,
+    [data-theme="frosted"] {
+      color-scheme: dark;
+      --bg-base: #06080F;
+      --bg-ambient:
+        radial-gradient(620px circle at 12% 4%, rgba(16, 185, 129, 0.20), transparent 56%),
+        radial-gradient(540px circle at 90% 14%, rgba(56, 189, 248, 0.16), transparent 52%),
+        radial-gradient(580px circle at 50% 98%, rgba(99, 102, 241, 0.16), transparent 58%),
+        #06080F;
+      --surface: rgba(15, 23, 42, 0.52);
+      --surface-group: rgba(15, 23, 42, 0.36);
+      --surface-strong: rgba(15, 23, 42, 0.84);
+      --surface-hero: linear-gradient(135deg, rgba(16, 185, 129, 0.22) 0%, rgba(15, 23, 42, 0.72) 54%, rgba(56, 189, 248, 0.14) 100%);
+      --border: rgba(255, 255, 255, 0.10);
+      --border-strong: rgba(255, 255, 255, 0.20);
+      --rim-highlight: rgba(255, 255, 255, 0.34);
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --accent: #10B981;
+      --accent-2: #38BDF8;
+      --accent-contrast: #04130D;
+      --income: #34D399;
+      --expense: #FB7185;
+      --thumb-bg: linear-gradient(180deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.08) 100%);
+      --font-display: 'Inter', -apple-system, sans-serif;
+      --radius-card: 26px;
+      --chart-border: rgba(15, 23, 42, 0.85);
+      --grid-line: rgba(255, 255, 255, 0.06);
+    }
+
+    [data-theme="nordic"] {
+      color-scheme: light;
+      --bg-base: #F6F7F9;
+      --bg-ambient:
+        radial-gradient(600px circle at 15% 5%, rgba(15, 118, 110, 0.08), transparent 55%),
+        radial-gradient(500px circle at 88% 12%, rgba(15, 23, 42, 0.05), transparent 55%),
+        #F6F7F9;
+      --surface: rgba(255, 255, 255, 0.74);
+      --surface-group: rgba(255, 255, 255, 0.56);
+      --surface-strong: rgba(255, 255, 255, 0.95);
+      --surface-hero: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(240, 253, 250, 0.85) 100%);
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.18);
+      --rim-highlight: rgba(255, 255, 255, 0.92);
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #94A3B8;
+      --accent: #0F766E;
+      --accent-2: #0F172A;
+      --accent-contrast: #FFFFFF;
+      --income: #0D9488;
+      --expense: #DC2626;
+      --thumb-bg: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(226,232,240,0.75) 100%);
+      --font-display: 'Inter', -apple-system, sans-serif;
+      --radius-card: 22px;
+      --chart-border: #FFFFFF;
+      --grid-line: rgba(15, 23, 42, 0.06);
+    }
+
+    [data-theme="cyber"] {
+      color-scheme: dark;
+      --bg-base: #070512;
+      --bg-ambient:
+        radial-gradient(620px circle at 12% 8%, rgba(34, 211, 238, 0.24), transparent 55%),
+        radial-gradient(560px circle at 88% 18%, rgba(192, 132, 252, 0.24), transparent 55%),
+        radial-gradient(540px circle at 50% 96%, rgba(59, 130, 246, 0.18), transparent 55%),
+        #070512;
+      --surface: rgba(19, 14, 42, 0.56);
+      --surface-group: rgba(19, 14, 42, 0.38);
+      --surface-strong: rgba(15, 11, 34, 0.90);
+      --surface-hero: linear-gradient(135deg, rgba(34, 211, 238, 0.22) 0%, rgba(24, 16, 54, 0.80) 52%, rgba(192, 132, 252, 0.22) 100%);
+      --border: rgba(167, 139, 250, 0.22);
+      --border-strong: rgba(34, 211, 238, 0.48);
+      --rim-highlight: rgba(103, 232, 249, 0.45);
+      --text-primary: #F5F3FF;
+      --text-secondary: #C4B5FD;
+      --text-muted: #7C3AED;
+      --accent: #22D3EE;
+      --accent-2: #C084FC;
+      --accent-contrast: #060818;
+      --income: #2DD4BF;
+      --expense: #F472B6;
+      --thumb-bg: linear-gradient(180deg, rgba(34,211,238,0.28) 0%, rgba(192,132,252,0.16) 100%);
+      --font-display: 'Inter', -apple-system, sans-serif;
+      --radius-card: 26px;
+      --chart-border: rgba(15, 11, 34, 0.9);
+      --grid-line: rgba(167, 139, 250, 0.12);
+    }
+
+    [data-theme="oled"] {
+      color-scheme: dark;
+      --bg-base: #000000;
+      --bg-ambient: #000000;
+      --surface: #0A0A0A;
+      --surface-group: rgba(12, 12, 12, 0.72);
+      --surface-strong: #111111;
+      --surface-hero: linear-gradient(160deg, rgba(16, 185, 129, 0.14) 0%, #090909 65%);
+      --border: rgba(255, 255, 255, 0.14);
+      --border-strong: rgba(16, 185, 129, 0.5);
+      --rim-highlight: rgba(255, 255, 255, 0.22);
+      --text-primary: #FFFFFF;
+      --text-secondary: #A3A3A3;
+      --text-muted: #525252;
+      --accent: #10B981;
+      --accent-2: #34D399;
+      --accent-contrast: #000000;
+      --income: #10B981;
+      --expense: #EF4444;
+      --thumb-bg: linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.06) 100%);
+      --font-display: 'Inter', -apple-system, sans-serif;
+      --radius-card: 20px;
+      --chart-border: #000000;
+      --grid-line: rgba(255, 255, 255, 0.08);
+    }
+
+    [data-theme="editorial"] {
+      color-scheme: light;
+      --bg-base: #FBF7F0;
+      --bg-ambient:
+        radial-gradient(620px circle at 10% 6%, rgba(194, 91, 56, 0.11), transparent 55%),
+        radial-gradient(520px circle at 92% 16%, rgba(180, 130, 60, 0.10), transparent 55%),
+        #FBF7F0;
+      --surface: rgba(255, 252, 246, 0.78);
+      --surface-group: rgba(255, 252, 246, 0.62);
+      --surface-strong: rgba(255, 252, 246, 0.96);
+      --surface-hero: linear-gradient(135deg, rgba(255, 249, 240, 0.96) 0%, rgba(246, 232, 218, 0.88) 100%);
+      --border: rgba(68, 46, 34, 0.13);
+      --border-strong: rgba(194, 91, 56, 0.35);
+      --rim-highlight: rgba(255, 255, 255, 0.92);
+      --text-primary: #291D18;
+      --text-secondary: #6E584E;
+      --text-muted: #A69186;
+      --accent: #C25B38;
+      --accent-2: #B47B38;
+      --accent-contrast: #FFFBF5;
+      --income: #2E7D5B;
+      --expense: #C2412D;
+      --thumb-bg: linear-gradient(180deg, rgba(255,252,246,0.95) 0%, rgba(238,223,207,0.82) 100%);
+      --font-display: 'Newsreader', Georgia, serif;
+      --radius-card: 24px;
+      --chart-border: #FBF7F0;
+      --grid-line: rgba(68, 46, 34, 0.08);
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      margin: 0;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .font-display-theme {
+      font-family: var(--font-display);
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: var(--bg-ambient);
+    }
+
+    /* =========================================================================
+       SURFACES & TRANSLUCENT GROUPED CARDS (.glass-group)
+       ========================================================================= */
+    .glass {
+      background: var(--surface);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14), inset 0 1px 0 var(--rim-highlight);
+    }
+
+    .glass-group {
+      background: var(--surface-group);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16), inset 0 1px 0 var(--rim-highlight);
+      content-visibility: auto;
+      contain-intrinsic-size: 140px;
+    }
+
+    .glass-strong {
+      background: var(--surface-strong);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.34), inset 0 1px 0 var(--rim-highlight);
+    }
+
+    .glass-hero {
+      background: var(--surface-hero);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--border-strong);
+      border-radius: calc(var(--radius-card) + 2px);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.22), inset 0 1px 0 var(--rim-highlight);
+    }
+
+    .tx-squircle {
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 var(--rim-highlight);
+    }
+
+    .tx-row {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      transition: transform 0.16s ease, background-color 0.16s ease;
+    }
+    .tx-row:active {
+      transform: scale(0.985);
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .tx-row + .tx-row {
+      border-top: 1px solid var(--border);
+    }
+
+    /* =========================================================================
+       LIQUID-GLASS SEGMENTED CONTROL
+       ========================================================================= */
+    .liquid-segmented {
+      position: relative;
+      display: grid;
+      padding: 4px;
+      border-radius: 9999px;
+      background: var(--surface);
+      backdrop-filter: blur(20px) saturate(155%);
+      -webkit-backdrop-filter: blur(20px) saturate(155%);
+      border: 1px solid var(--border);
+      box-shadow:
+        inset 0 2px 6px rgba(0, 0, 0, 0.22),
+        inset 0 -1px 1px var(--rim-highlight),
+        0 8px 24px rgba(0, 0, 0, 0.14);
+      overflow: hidden;
+    }
+
+    .liquid-thumb {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      border-radius: 9999px;
+      background: var(--thumb-bg);
+      border: 1px solid var(--rim-highlight);
+      box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.22),
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.55);
+      transition: transform 0.36s cubic-bezier(0.34, 1.38, 0.64, 1), width 0.3s cubic-bezier(0.34, 1.38, 0.64, 1);
+      pointer-events: none;
+      z-index: 0;
+      will-change: transform, width;
+    }
+
+    .liquid-seg-btn {
+      position: relative;
+      z-index: 1;
+      border-radius: 9999px;
+      transition: color 0.2s ease, transform 0.15s ease;
+    }
+    .liquid-seg-btn:active {
+      transform: scale(0.96);
+    }
+
+    .liquid-pill {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 var(--rim-highlight), 0 6px 18px rgba(0, 0, 0, 0.12);
+      transition: transform 0.2s cubic-bezier(0.34, 1.38, 0.64, 1), background 0.2s ease, border-color 0.2s ease;
+    }
+    .liquid-pill.is-active {
+      background: var(--thumb-bg);
+      border-color: var(--accent);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18), inset 0 1.5px 1px rgba(255, 255, 255, 0.45);
+    }
+
+    .tap-scale {
+      transition: transform 0.16s cubic-bezier(0.34, 1.38, 0.64, 1), opacity 0.18s ease;
+    }
+    .tap-scale:active {
+      transform: scale(0.95);
+    }
+
+    /* =========================================================================
+       MOTION SPLASH & PIN UNLOCK BURST/RING ANIMATIONS
+       ========================================================================= */
+    #splashScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-ambient);
+      transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.55s;
+    }
+    #splashScreen.splash-exit {
+      opacity: 0;
+      transform: scale(1.06);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    @keyframes splashOrbPulse {
+      0%, 100% { transform: scale(0.92); opacity: 0.45; }
+      50% { transform: scale(1.14); opacity: 0.85; }
+    }
+    @keyframes splashEmblemIn {
+      0% { opacity: 0; transform: translateY(24px) scale(0.78) rotate(-8deg); }
+      65% { opacity: 1; transform: translateY(-4px) scale(1.04) rotate(1deg); }
+      100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+    }
+    @keyframes splashTextReveal {
+      0% { opacity: 0; transform: translateY(14px); filter: blur(6px); }
+      100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+    .splash-orb { animation: splashOrbPulse 2.2s ease-in-out infinite; }
+    .splash-emblem { animation: splashEmblemIn 0.8s cubic-bezier(0.34, 1.45, 0.64, 1) both; }
+    .splash-title { animation: splashTextReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both; }
+    .splash-sub { animation: splashTextReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.34s both; }
+
+    @keyframes pinDotBurst {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+      60% { transform: scale(1.55); box-shadow: 0 0 0 12px rgba(16, 185, 129, 0); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    .pin-dot-burst {
+      animation: pinDotBurst 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes unlockRingPulse {
+      0% { opacity: 0.9; transform: scale(0.45); }
+      100% { opacity: 0; transform: scale(2.4); }
+    }
+    .unlock-ring {
+      position: absolute;
+      width: 140px;
+      height: 140px;
+      border-radius: 9999px;
+      border: 2px solid var(--accent);
+      pointer-events: none;
+      animation: unlockRingPulse 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    #pinLockScreen.unlocking {
+      opacity: 0;
+      transform: scale(1.05);
+      transition: opacity 0.36s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes pinShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-10px); }
+      40% { transform: translateX(10px); }
+      60% { transform: translateX(-7px); }
+      80% { transform: translateX(7px); }
+    }
+    .pin-shake {
+      animation: pinShake 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    /* =========================================================================
+       GPU-ACCELERATED TAB TRANSITIONS (NO LAYOUT THRASHING)
+       ========================================================================= */
+    .tab-panel {
+      display: none;
+      contain: layout style paint;
+    }
+    .tab-panel.is-active {
+      display: block;
+    }
+    .tab-enter-next,
+    .tab-enter-prev {
+      will-change: transform, opacity;
+    }
+    .tab-enter-next {
+      animation: tabInNext 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .tab-enter-prev {
+      animation: tabInPrev 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes tabInNext {
+      from { opacity: 0; transform: translate3d(14px, 0, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @keyframes tabInPrev {
+      from { opacity: 0; transform: translate3d(-14px, 0, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    .tx-row.anim-in {
+      animation: rowFade 180ms ease-out both;
+      animation-delay: calc(min(var(--i, 0), 8) * 18ms);
+    }
+    @keyframes rowFade {
+      from { opacity: 0; transform: translate3d(0, 6px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    @keyframes slideUp {
+      from { transform: translate3d(0, 100%, 0); opacity: 0.4; }
+      to { transform: translate3d(0, 0, 0); opacity: 1; }
+    }
+    .animate-slide-up {
+      animation: slideUp 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tab-panel,
+      .tx-row.anim-in,
+      .unlock-ring,
+      .pin-dot-burst {
+        animation: none !important;
+      }
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.6);
+      cursor: pointer;
+    }
+    .pb-safe {
+      padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+  </style>
+</head>
+<body class="antialiased">
+  <div class="ambient-bg"></div>
+
+  <!-- =====================================================================
+       MOTION LAUNCH SPLASH SCREEN
+       ===================================================================== -->
+  <div id="splashScreen" aria-hidden="true">
+    <div class="relative flex items-center justify-center mb-5">
+      <div class="splash-orb absolute w-36 h-36 rounded-full blur-2xl" style="background: radial-gradient(circle, var(--accent), transparent 70%);"></div>
+      <div class="splash-emblem relative w-24 h-24 rounded-[30px] glass-strong flex items-center justify-center" style="border-color: var(--rim-highlight);">
+        <i data-lucide="wallet" class="w-11 h-11" style="color: var(--accent);"></i>
+      </div>
+    </div>
+    <h1 class="splash-title font-display-theme text-3xl font-extrabold tracking-tight">Hamyon</h1>
+    <p class="splash-sub text-xs font-medium mt-1.5 tracking-wide" style="color: var(--text-secondary);">Shaxsiy moliya · Offline</p>
+  </div>
+
+  <!-- =====================================================================
+       4-DIGIT PIN LOCK SCREEN
+       ===================================================================== -->
+  <div id="pinLockScreen" class="fixed inset-0 z-[80] hidden flex-col items-center justify-between px-6 py-10 glass-strong">
+    <div class="text-center mt-4 relative flex flex-col items-center">
+      <div id="unlockRingHost" class="relative w-14 h-14 flex items-center justify-center mb-4">
+        <div class="w-14 h-14 rounded-2xl flex items-center justify-center border" style="background: var(--surface); border-color: var(--border-strong);">
+          <i id="pinLockIcon" data-lucide="lock" class="w-6 h-6" style="color: var(--accent);"></i>
+        </div>
+      </div>
+      <h2 id="pinTitle" class="text-xl font-bold">PIN-kodni kiriting</h2>
+      <p id="pinSubtitle" class="text-xs mt-1" style="color: var(--text-secondary);">Hamyonni ochish uchun 4 xonali kod</p>
+    </div>
+
+    <div class="flex flex-col items-center gap-5 w-full max-w-xs">
+      <div id="pinDots" class="flex items-center justify-center gap-4">
+        <span class="pin-dot w-4 h-4 rounded-full border transition-all duration-200" style="border-color: var(--border-strong);"></span>
+        <span class="pin-dot w-4 h-4 rounded-full border transition-all duration-200" style="border-color: var(--border-strong);"></span>
+        <span class="pin-dot w-4 h-4 rounded-full border transition-all duration-200" style="border-color: var(--border-strong);"></span>
+        <span class="pin-dot w-4 h-4 rounded-full border transition-all duration-200" style="border-color: var(--border-strong);"></span>
+      </div>
+      <p id="pinError" class="text-xs font-semibold h-4" style="color: var(--expense);"></p>
+
+      <div class="grid grid-cols-3 gap-3.5 w-full">
+        <button type="button" data-pin="1" class="pin-key liquid-pill h-16 rounded-2xl text-xl font-bold tabular-nums">1</button>
+        <button type="button" data-pin="2" class="pin-key liquid-pill h-16 rounded-2xl text-xl font-bold tabular-nums">2</button>
+        <button type="button" data-pin="3" class="pin-key liquid-pill h-16 rounded-2xl text-xl font-bold tabular-nums">3</button>
+        <button type="button" data-pin="4" class="pin-key liquid-pill h-16 rounded-2xl text-xl font-bold tabular-nums">4</button>
+        <button type="button" data-pin="5" class="pin-key liquid-pill h-16 rounded-2xl text-xl font-bold tabular-nums">5</button>
+        <button type="button" data-pin="6" class="pin-key liquid-pill h-16 rounded-2xl text-xl font-bold tabular-nums">6</button>
+        <button type="button" data-pin="7" class="pin-key liquid-pill h-16 rounded-2xl text-xl font-bold tabular-nums">7</button>
+        <button type="button" data-pin="8" class="pin-key liquid-pill h-16 rounded-2xl text-xl font-bold tabular-nums">8</button>
+        <button type="button" data-pin="9" class="pin-key liquid-pill h-16 rounded-2xl text-xl font-bold tabular-nums">9</button>
+        <button type="button" id="pinCancelBtn" class="liquid-pill h-16 rounded-2xl text-xs font-semibold flex items-center justify-center" style="color: var(--text-secondary);">Bekor</button>
+        <button type="button" data-pin="0" class="pin-key liquid-pill h-16 rounded-2xl text-xl font-bold tabular-nums">0</button>
+        <button type="button" id="pinBackspaceBtn" class="liquid-pill h-16 rounded-2xl flex items-center justify-center" aria-label="O'chirish">
+          <i data-lucide="delete" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+    <div class="h-4"></div>
+  </div>
+
+  <!-- =====================================================================
+       MAIN APP CONTAINER
+       ===================================================================== -->
+  <div id="appShell" class="relative mx-auto w-full max-w-lg min-h-screen flex flex-col px-4 pt-5 pb-32">
+
+    <!-- Top Header -->
+    <header class="flex items-center justify-between mb-4">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl flex items-center justify-center border" style="background: var(--surface-hero); border-color: var(--border-strong); box-shadow: inset 0 1px 0 var(--rim-highlight);">
+          <i data-lucide="wallet" class="w-5 h-5" style="color: var(--accent);"></i>
+        </div>
+        <div>
+          <h1 class="font-display-theme text-lg font-bold tracking-tight leading-tight">Hamyon</h1>
+          <p id="headerDateLabel" class="text-[11px] font-medium" style="color: var(--text-secondary);">Shaxsiy moliya</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="lockNowBtn" class="liquid-pill tap-scale w-10 h-10 rounded-2xl flex items-center justify-center hidden" title="Qulflash" aria-label="Qulflash">
+          <i data-lucide="lock" class="w-4 h-4"></i>
+        </button>
+        <button id="openSettingsBtn" class="liquid-pill tap-scale w-10 h-10 rounded-2xl flex items-center justify-center" title="Sozlamalar" aria-label="Sozlamalar">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- PWA Install Banner -->
+    <div id="pwaInstallBanner" class="glass hidden items-center justify-between gap-3 px-4 py-3 mb-4">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <i data-lucide="download" class="w-4 h-4 shrink-0" style="color: var(--accent);"></i>
+        <p class="text-xs font-medium truncate">Bosh ekranga o'rnatish (offline)</p>
+      </div>
+      <button id="pwaInstallBtn" class="px-3 py-1.5 rounded-full text-xs font-bold shrink-0 tap-scale" style="background: var(--accent); color: var(--accent-contrast);">
+        O'rnatish
+      </button>
+    </div>
+
+    <!-- ================= TAB 1: BOSH SAHIFA ================= -->
+    <main id="tab-home" data-tab="home" class="tab-panel is-active space-y-4">
+      <section class="glass-hero p-5 relative overflow-hidden">
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-xs font-medium" style="color: var(--text-secondary);">Umumiy balans</span>
+          <span id="activePeriodBadge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border" style="background: var(--surface); border-color: var(--border); color: var(--accent);">
+            Shu oy
+          </span>
+        </div>
+        <div class="flex items-baseline gap-2 mb-5">
+          <h2 id="totalBalance" class="font-display-theme text-3xl sm:text-[34px] font-extrabold tracking-tight tabular-nums">0</h2>
+          <span class="text-sm font-semibold" style="color: var(--text-secondary);">so'm</span>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="rounded-2xl p-3 flex items-center gap-3 border" style="background: var(--surface); border-color: var(--border);">
+            <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style="background: rgba(16,185,129,0.14); color: var(--income);">
+              <i data-lucide="arrow-down-left" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0">
+              <p class="text-[11px] font-medium" style="color: var(--text-secondary);">Kirim</p>
+              <p id="totalIncome" class="text-sm font-bold tabular-nums truncate" style="color: var(--income);">0</p>
+            </div>
+          </div>
+          <div class="rounded-2xl p-3 flex items-center gap-3 border" style="background: var(--surface); border-color: var(--border);">
+            <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style="background: rgba(251,113,133,0.14); color: var(--expense);">
+              <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0">
+              <p class="text-[11px] font-medium" style="color: var(--text-secondary);">Chiqim</p>
+              <p id="totalExpense" class="text-sm font-bold tabular-nums truncate" style="color: var(--expense);">0</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Period Segmented Control -->
+      <section class="liquid-segmented grid-cols-4" id="periodSegmented">
+        <div id="periodThumb" class="liquid-thumb"></div>
+        <button type="button" data-period="today" class="liquid-seg-btn py-2 text-xs font-semibold">Bugun</button>
+        <button type="button" data-period="week" class="liquid-seg-btn py-2 text-xs font-semibold">Shu hafta</button>
+        <button type="button" data-period="month" class="liquid-seg-btn py-2 text-xs font-semibold">Shu oy</button>
+        <button type="button" data-period="all" class="liquid-seg-btn py-2 text-xs font-semibold">Barchasi</button>
+      </section>
+
+      <!-- Search -->
+      <section class="relative">
+        <i data-lucide="search" class="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" style="color: var(--text-secondary);"></i>
+        <input id="homeSearchInput" type="text" placeholder="Izoh yoki kategoriya bo'yicha qidirish..." class="glass w-full pl-11 pr-4 py-3 text-sm focus:outline-none" style="color: var(--text-primary);" />
+      </section>
+
+      <!-- Grouped Transactions -->
+      <section id="homeTransactionsList" class="space-y-4"></section>
+    </main>
+
+    <!-- ================= TAB 2: STATISTIKA ================= -->
+    <main id="tab-stats" data-tab="stats" class="tab-panel space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="font-display-theme text-lg font-bold">Statistika</h2>
+        <select id="statsPeriodSelect" class="glass rounded-xl px-3 py-1.5 text-xs font-semibold focus:outline-none" style="color: var(--text-primary);">
+          <option value="month">Shu oy</option>
+          <option value="week">Shu hafta</option>
+          <option value="today">Bugun</option>
+          <option value="all">Barchasi</option>
+        </select>
+      </div>
+
+      <section class="glass p-5">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="text-sm font-bold">Xarajatlar taqsimoti</h3>
+            <p class="text-[11px]" style="color: var(--text-secondary);">Kategoriyalar kesimida</p>
+          </div>
+          <span id="statsTotalExpenseBadge" class="text-xs font-bold tabular-nums px-2.5 py-1 rounded-xl border" style="color: var(--expense); border-color: var(--border);">0 so'm</span>
+        </div>
+        <div id="doughnutContainer" class="relative w-full max-w-[225px] mx-auto aspect-square mb-5">
+          <canvas id="categoryChart"></canvas>
+        </div>
+        <div id="categoryBreakdownList" class="space-y-2.5"></div>
+      </section>
+
+      <section class="glass p-5">
+        <div class="mb-4">
+          <h3 class="text-sm font-bold">Kunlik xarajatlar dinamikasi</h3>
+          <p class="text-[11px]" style="color: var(--text-secondary);">So'nggi 7 kunlik kirim va chiqim</p>
+        </div>
+        <div class="relative w-full h-56">
+          <canvas id="weeklyChart"></canvas>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= TAB 3: TARIX ================= -->
+    <main id="tab-history" data-tab="history" class="tab-panel space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="font-display-theme text-lg font-bold">Tarix va Zaxira</h2>
+        <span id="historyCountBadge" class="text-xs font-medium tabular-nums" style="color: var(--text-secondary);">0 ta yozuv</span>
+      </div>
+
+      <section class="glass p-4 space-y-3">
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" style="color: var(--text-secondary);"></i>
+          <input id="historySearchInput" type="text" placeholder="Tarixdan qidirish..." class="w-full rounded-xl pl-10 pr-4 py-2.5 text-sm border focus:outline-none" style="background: var(--surface); border-color: var(--border); color: var(--text-primary);" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <select id="historyTypeFilter" class="w-full rounded-xl px-3 py-2.5 text-xs font-medium border focus:outline-none" style="background: var(--surface); border-color: var(--border); color: var(--text-primary);">
+            <option value="all">Barcha turlar</option>
+            <option value="expense">Faqat chiqim</option>
+            <option value="income">Faqat kirim</option>
+          </select>
+          <select id="historyCategoryFilter" class="w-full rounded-xl px-3 py-2.5 text-xs font-medium border focus:outline-none" style="background: var(--surface); border-color: var(--border); color: var(--text-primary);">
+            <option value="all">Barcha kategoriyalar</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[10px] mb-1 pl-1" style="color: var(--text-secondary);">Sanadan</label>
+            <input id="historyDateFrom" type="date" class="w-full rounded-xl px-3 py-2 text-xs border focus:outline-none" style="background: var(--surface); border-color: var(--border); color: var(--text-primary);" />
+          </div>
+          <div>
+            <label class="block text-[10px] mb-1 pl-1" style="color: var(--text-secondary);">Sanagacha</label>
+            <input id="historyDateTo" type="date" class="w-full rounded-xl px-3 py-2 text-xs border focus:outline-none" style="background: var(--surface); border-color: var(--border); color: var(--text-primary);" />
+          </div>
+        </div>
+        <button id="resetHistoryFiltersBtn" class="text-[11px] font-semibold pl-1" style="color: var(--accent);">Filtrlarni tozalash</button>
+      </section>
+
+      <section class="glass p-4">
+        <p class="text-xs font-semibold mb-3">Ma'lumotlar zaxirasi (Backup)</p>
+        <div class="grid grid-cols-3 gap-2">
+          <button id="exportJsonBtn" class="liquid-pill tap-scale flex flex-col items-center justify-center gap-1 py-2.5 rounded-xl text-[11px] font-semibold">
+            <span class="flex items-center gap-1"><i data-lucide="file-json" class="w-3.5 h-3.5"></i>JSON</span>
+            <span class="text-[9px]" style="color: var(--text-secondary);">Yuklab olish</span>
+          </button>
+          <button id="exportCsvBtn" class="liquid-pill tap-scale flex flex-col items-center justify-center gap-1 py-2.5 rounded-xl text-[11px] font-semibold">
+            <span class="flex items-center gap-1"><i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>CSV</span>
+            <span class="text-[9px]" style="color: var(--text-secondary);">Excel uchun</span>
+          </button>
+          <label class="liquid-pill tap-scale cursor-pointer flex flex-col items-center justify-center gap-1 py-2.5 rounded-xl text-[11px] font-semibold">
+            <span class="flex items-center gap-1"><i data-lucide="upload" class="w-3.5 h-3.5"></i>Import</span>
+            <span class="text-[9px]" style="color: var(--text-secondary);">JSON yuklash</span>
+            <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
+          </label>
+        </div>
+      </section>
+
+      <section id="historyTransactionsList" class="space-y-4"></section>
+    </main>
+  </div>
+
+  <!-- FAB (+) -->
+  <button id="fabAddBtn" class="tap-scale fixed bottom-24 right-5 sm:right-[calc(50%-230px)] z-30 w-14 h-14 rounded-2xl flex items-center justify-center shadow-2xl" style="background: var(--accent); color: var(--accent-contrast); box-shadow: 0 14px 30px rgba(0,0,0,0.32);" aria-label="Yangi yozuv qo'shish">
+    <i data-lucide="plus" class="w-7 h-7"></i>
+  </button>
+
+  <!-- Bottom Navigation -->
+  <nav class="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 w-[calc(100%-2rem)] max-w-md liquid-segmented grid-cols-3" id="bottomNav">
+    <div id="navThumb" class="liquid-thumb"></div>
+    <button type="button" data-tab="home" class="liquid-seg-btn flex flex-col items-center justify-center py-2">
+      <i data-lucide="home" class="w-5 h-5 mb-0.5"></i>
+      <span class="text-[10px] font-semibold">Bosh sahifa</span>
+    </button>
+    <button type="button" data-tab="stats" class="liquid-seg-btn flex flex-col items-center justify-center py-2">
+      <i data-lucide="pie-chart" class="w-5 h-5 mb-0.5"></i>
+      <span class="text-[10px] font-semibold">Statistika</span>
+    </button>
+    <button type="button" data-tab="history" class="liquid-seg-btn flex flex-col items-center justify-center py-2">
+      <i data-lucide="clock" class="w-5 h-5 mb-0.5"></i>
+      <span class="text-[10px] font-semibold">Tarix</span>
+    </button>
+  </nav>
+
+  <!-- ================= ADD TRANSACTION MODAL ================= -->
+  <div id="addModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm p-0 sm:p-4">
+    <div class="glass-strong animate-slide-up w-full sm:max-w-md rounded-t-[28px] sm:rounded-[28px] p-5 pb-safe max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-bold">Yangi yozuv qo'shish</h3>
+        <button id="closeAddModalBtn" class="liquid-pill w-8 h-8 rounded-full flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="liquid-segmented grid-cols-2 mb-4" id="typeSegmented">
+        <div id="typeThumb" class="liquid-thumb"></div>
+        <button type="button" id="typeExpenseBtn" class="liquid-seg-btn py-2 text-xs font-bold">Chiqim</button>
+        <button type="button" id="typeIncomeBtn" class="liquid-seg-btn py-2 text-xs font-bold">Kirim</button>
+      </div>
+      <form id="transactionForm" class="space-y-4">
+        <div>
+          <label class="block text-[11px] font-medium mb-1.5" style="color: var(--text-secondary);">Summa (so'm)</label>
+          <div class="relative">
+            <input id="amountInput" type="text" inputmode="numeric" placeholder="0" required class="w-full rounded-2xl px-4 py-3.5 text-2xl font-extrabold tabular-nums border focus:outline-none" style="background: var(--surface); border-color: var(--border); color: var(--text-primary);" />
+            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold" style="color: var(--text-secondary);">so'm</span>
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] font-medium mb-1.5" style="color: var(--text-secondary);">Kategoriya</label>
+          <div id="categoryGrid" class="grid grid-cols-3 gap-2"></div>
+        </div>
+        <div>
+          <label class="block text-[11px] font-medium mb-1.5" style="color: var(--text-secondary);">Izoh (ixtiyoriy)</label>
+          <input id="noteInput" type="text" placeholder="Masalan: Tushlik, yo'l kira..." class="w-full rounded-2xl px-4 py-3 text-sm border focus:outline-none" style="background: var(--surface); border-color: var(--border); color: var(--text-primary);" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-medium mb-1.5" style="color: var(--text-secondary);">Sana va vaqt</label>
+          <input id="datetimeInput" type="datetime-local" required class="w-full rounded-2xl px-4 py-3 text-sm border focus:outline-none" style="background: var(--surface); border-color: var(--border); color: var(--text-primary);" />
+        </div>
+        <button type="submit" class="tap-scale w-full py-3.5 rounded-2xl font-bold text-sm shadow-lg" style="background: var(--accent); color: var(--accent-contrast);">Saqlash</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= DETAIL MODAL ================= -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+    <div class="glass-strong animate-slide-up w-full max-w-sm rounded-[26px] p-5">
+      <div class="flex items-center justify-between mb-4">
+        <span id="detailTypeBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full"></span>
+        <button id="closeDetailModalBtn" class="liquid-pill w-8 h-8 rounded-full flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="text-center mb-5">
+        <div id="detailIconWrap" class="w-14 h-14 mx-auto rounded-2xl flex items-center justify-center mb-3 border" style="background: var(--surface); border-color: var(--border);"></div>
+        <h4 id="detailCategory" class="text-base font-bold"></h4>
+        <p id="detailAmount" class="text-2xl font-extrabold tabular-nums mt-1"></p>
+      </div>
+      <div class="space-y-2.5 text-xs rounded-2xl p-3.5 border mb-5" style="background: var(--surface); border-color: var(--border);">
+        <div class="flex justify-between gap-2"><span style="color: var(--text-secondary);">Izoh:</span><span id="detailNote" class="font-medium text-right">—</span></div>
+        <div class="flex justify-between gap-2"><span style="color: var(--text-secondary);">Sana va vaqt:</span><span id="detailDate" class="font-medium text-right"></span></div>
+      </div>
+      <button id="deleteFromDetailBtn" class="tap-scale w-full py-3 rounded-2xl font-bold text-sm border" style="background: rgba(251,113,133,0.16); border-color: rgba(251,113,133,0.35); color: var(--expense);">O'chirish</button>
+    </div>
+  </div>
+
+  <!-- ================= SETTINGS MODAL (WITH 5 UI THEMES) ================= -->
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+    <div class="glass-strong animate-slide-up w-full max-w-sm rounded-[26px] p-5 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold">Sozlamalar</h3>
+        <button id="closeSettingsModalBtn" class="liquid-pill w-8 h-8 rounded-full flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+
+      <!-- 5 UI Themes Selector -->
+      <div class="rounded-2xl p-3.5 border space-y-2.5" style="background: var(--surface); border-color: var(--border);">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold flex items-center gap-1.5">
+            <i data-lucide="palette" class="w-4 h-4" style="color: var(--accent);"></i>UI dizayn
+          </span>
+          <span id="activeThemeLabel" class="text-[10px] font-bold" style="color: var(--accent);">Frosted</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" data-theme-choice="frosted" class="theme-chip liquid-pill px-3 py-2 rounded-xl text-[11px] font-semibold flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>Frosted
+          </button>
+          <button type="button" data-theme-choice="nordic" class="theme-chip liquid-pill px-3 py-2 rounded-xl text-[11px] font-semibold flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-teal-700"></span>Nordic Ink
+          </button>
+          <button type="button" data-theme-choice="cyber" class="theme-chip liquid-pill px-3 py-2 rounded-xl text-[11px] font-semibold flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>Cyber Glass
+          </button>
+          <button type="button" data-theme-choice="oled" class="theme-chip liquid-pill px-3 py-2 rounded-xl text-[11px] font-semibold flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>OLED Pitch
+          </button>
+          <button type="button" data-theme-choice="editorial" class="theme-chip col-span-2 liquid-pill px-3 py-2 rounded-xl text-[11px] font-semibold flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#C25B38]"></span>Editorial
+          </button>
+        </div>
+      </div>
+
+      <!-- PIN Controls -->
+      <div class="rounded-2xl p-3.5 border space-y-2.5" style="background: var(--surface); border-color: var(--border);">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold flex items-center gap-1.5">
+            <i data-lucide="shield-check" class="w-4 h-4" style="color: var(--accent);"></i>4 xonali PIN-kod
+          </span>
+          <span id="pinStatusBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full" style="background: var(--surface-strong); color: var(--text-secondary);">O'chiq</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="pinEnableChangeBtn" class="liquid-pill tap-scale py-2 rounded-xl text-xs font-semibold">Yoqish / O'zgartirish</button>
+          <button id="pinDisableBtn" class="liquid-pill tap-scale py-2 rounded-xl text-xs font-semibold hidden" style="color: var(--expense);">O'chirish</button>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <button id="replaySplashBtn" class="liquid-pill tap-scale w-full py-3 rounded-2xl font-semibold text-xs flex items-center justify-center gap-2">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>Kirish animatsiyasini ko'rish
+        </button>
+        <button id="loadSamplesBtn" class="liquid-pill tap-scale w-full py-3 rounded-2xl font-semibold text-xs">Namuna yozuvlarni qayta yuklash</button>
+        <button id="clearAllDataBtn" class="tap-scale w-full py-3 rounded-2xl font-semibold text-xs border" style="background: rgba(251,113,133,0.14); border-color: rgba(251,113,133,0.3); color: var(--expense);">Barcha ma'lumotlarni tozalash</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[95] pointer-events-none opacity-0 transition-all duration-300 -translate-y-2">
+    <div class="glass-strong px-4 py-2.5 rounded-2xl text-xs font-semibold flex items-center gap-2">
+      <i id="toastIcon" data-lucide="check-circle-2" class="w-4 h-4" style="color: var(--accent);"></i>
+      <span id="toastText">Saqlandi</span>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'hamyon_uz_transactions_v1';
+    const THEME_KEY = 'hamyon_uz_theme_v1';
+    const PIN_HASH_KEY = 'hamyon_uz_pin_sha256_v1';
+
+    const THEME_META = {
+      frosted: { color: '#06080F', label: 'Frosted' },
+      nordic: { color: '#F6F7F9', label: 'Nordic Ink' },
+      cyber: { color: '#070512', label: 'Cyber Glass' },
+      oled: { color: '#000000', label: 'OLED Pitch' },
+      editorial: { color: '#FBF7F0', label: 'Editorial' }
+    };
+
+    const CATEGORIES = {
+      expense: [
+        { id: 'Oziq-ovqat', label: 'Oziq-ovqat', icon: 'shopping-cart', color: '#38bdf8' },
+        { id: 'Transport', label: 'Transport', icon: 'car', color: '#818cf8' },
+        { id: "Uy-ro'zg'or", label: "Uy-ro'zg'or", icon: 'home', color: '#a78bfa' },
+        { id: 'Aloqa/Internet', label: 'Aloqa', icon: 'smartphone', color: '#2dd4bf' },
+        { id: "Sog'liq", label: "Sog'liq", icon: 'heart-pulse', color: '#f472b6' },
+        { id: 'Kiyim', label: 'Kiyim', icon: 'shirt', color: '#fb923c' },
+        { id: "O'yin-kulgi", label: "O'yin-kulgi", icon: 'gamepad-2', color: '#facc15' },
+        { id: "Ta'lim", label: "Ta'lim", icon: 'book-open', color: '#34d399' },
+        { id: 'Boshqa', label: 'Boshqa', icon: 'package', color: '#94a3b8' },
+      ],
+      income: [
+        { id: 'Oylik', label: 'Oylik', icon: 'briefcase', color: '#10b981' },
+        { id: 'Biznes/Ish', label: 'Biznes/Ish', icon: 'trending-up', color: '#06b6d4' },
+        { id: "Sovg'a", label: "Sovg'a", icon: 'gift', color: '#a78bfa' },
+        { id: 'Boshqa', label: 'Boshqa', icon: 'coins', color: '#facc15' },
+      ]
+    };
+
+    const TAB_ORDER = ['home', 'stats', 'history'];
+    const PERIOD_LABELS = { today: 'Bugun', week: 'Shu hafta', month: 'Shu oy', all: 'Barchasi' };
+    const UZ_MONTHS = ['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'];
+
+    let transactions = [];
+    let currentTab = 'home';
+    let homePeriod = 'month';
+    let modalType = 'expense';
+    let selectedCategory = CATEGORIES.expense[0].id;
+    let activeDetailId = null;
+    let categoryChartInstance = null;
+    let weeklyChartInstance = null;
+    let chartUpdateTimer = null;
+    let deferredInstallPrompt = null;
+
+    let pinMode = null;
+    let pinBuffer = '';
+    let pinSetupFirst = '';
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function formatUZS(num) {
+      return Math.round(Number(num) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    }
+
+    function getCategoryMeta(type, catId) {
+      return (CATEGORIES[type] || []).find(c => c.id === catId) || { id: catId, label: catId, icon: 'tag', color: '#94a3b8' };
+    }
+
+    function toLocalDatetimeInputValue(d) {
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function formatDateHeader(isoDate) {
+      const d = new Date(isoDate);
+      const today = new Date();
+      const yesterday = new Date();
+      yesterday.setDate(today.getDate() - 1);
+      if (d.toDateString() === today.toDateString()) return 'Bugun';
+      if (d.toDateString() === yesterday.toDateString()) return 'Kecha';
+      return `${d.getDate()}-${UZ_MONTHS[d.getMonth()]}, ${d.getFullYear()}`;
+    }
+
+    function formatTime(isoDate) {
+      const d = new Date(isoDate);
+      return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    function showToast(text, iconName = 'check-circle-2') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = text;
+      document.getElementById('toastIcon').setAttribute('data-lucide', iconName);
+      refreshIcons();
+      toast.classList.remove('opacity-0', '-translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2100);
+    }
+
+    function positionThumb(containerId, thumbId, activeIndex) {
+      const container = document.getElementById(containerId);
+      const thumb = document.getElementById(thumbId);
+      if (!container || !thumb) return;
+      const target = container.querySelectorAll('.liquid-seg-btn')[activeIndex];
+      if (!target) return;
+      thumb.style.width = `${target.offsetWidth}px`;
+      thumb.style.transform = `translate3d(${target.offsetLeft - 4}px, 0, 0)`;
+    }
+
+    function syncAllThumbs() {
+      const periods = ['today', 'week', 'month', 'all'];
+      positionThumb('periodSegmented', 'periodThumb', periods.indexOf(homePeriod));
+      positionThumb('bottomNav', 'navThumb', TAB_ORDER.indexOf(currentTab));
+      positionThumb('typeSegmented', 'typeThumb', modalType === 'expense' ? 0 : 1);
+    }
+
+    function applyTheme(theme) {
+      const chosen = THEME_META[theme] ? theme : 'frosted';
+      document.documentElement.setAttribute('data-theme', chosen);
+      localStorage.setItem(THEME_KEY, chosen);
+      document.getElementById('metaThemeColor').setAttribute('content', THEME_META[chosen].color);
+      document.getElementById('activeThemeLabel').textContent = THEME_META[chosen].label;
+      document.querySelectorAll('.theme-chip').forEach(btn => {
+        btn.classList.toggle('is-active', btn.dataset.themeChoice === chosen);
+      });
+      if (currentTab === 'stats') {
+        categoryChartInstance = null;
+        weeklyChartInstance = null;
+        renderChartsSmooth();
+      }
+      requestAnimationFrame(syncAllThumbs);
+    }
+
+    // PIN + Unlock Burst/Ring Motion
+    async function sha256Hex(text) {
+      const buf = new TextEncoder().encode(text);
+      const hash = await crypto.subtle.digest('SHA-256', buf);
+      return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function hasPin() {
+      return Boolean(localStorage.getItem(PIN_HASH_KEY));
+    }
+
+    function updatePinUIState() {
+      const enabled = hasPin();
+      document.getElementById('lockNowBtn').classList.toggle('hidden', !enabled);
+      document.getElementById('pinDisableBtn').classList.toggle('hidden', !enabled);
+      const badge = document.getElementById('pinStatusBadge');
+      badge.textContent = enabled ? 'Yoqilgan' : "O'chiq";
+      badge.style.color = enabled ? 'var(--accent)' : 'var(--text-secondary)';
+    }
+
+    function renderPinDots(burst = false) {
+      document.querySelectorAll('#pinDots .pin-dot').forEach((dot, idx) => {
+        const filled = burst || idx < pinBuffer.length;
+        dot.style.background = filled ? 'var(--accent)' : 'transparent';
+        dot.style.borderColor = filled ? 'var(--accent)' : 'var(--border-strong)';
+        dot.classList.toggle('pin-dot-burst', burst);
+      });
+    }
+
+    function triggerUnlockBurst() {
+      const screen = document.getElementById('pinLockScreen');
+      const host = document.getElementById('unlockRingHost');
+      renderPinDots(true);
+      const ring = document.createElement('div');
+      ring.className = 'unlock-ring';
+      host.appendChild(ring);
+      setTimeout(() => {
+        screen.classList.add('unlocking');
+        setTimeout(() => {
+          closePinScreen();
+          ring.remove();
+        }, 380);
+      }, 220);
+    }
+
+    function openPinScreen(mode) {
+      pinMode = mode;
+      pinBuffer = '';
+      pinSetupFirst = '';
+      document.getElementById('pinError').textContent = '';
+      const cancelBtn = document.getElementById('pinCancelBtn');
+      if (mode === 'unlock') {
+        document.getElementById('pinTitle').textContent = 'PIN-kodni kiriting';
+        document.getElementById('pinSubtitle').textContent = 'Hamyonni ochish uchun 4 xonali kod';
+        cancelBtn.classList.add('opacity-30', 'pointer-events-none');
+      } else {
+        document.getElementById('pinTitle').textContent = 'Yangi PIN yarating';
+        document.getElementById('pinSubtitle').textContent = '4 ta raqam tanlang';
+        cancelBtn.classList.remove('opacity-30', 'pointer-events-none');
+      }
+      renderPinDots(false);
+      const screen = document.getElementById('pinLockScreen');
+      screen.classList.remove('hidden', 'unlocking');
+      screen.classList.add('flex');
+      refreshIcons();
+    }
+
+    function closePinScreen() {
+      const screen = document.getElementById('pinLockScreen');
+      screen.classList.add('hidden');
+      screen.classList.remove('flex', 'unlocking');
+      pinBuffer = '';
+      pinMode = null;
+    }
+
+    async function handlePinDigit(digit) {
+      if (!pinMode || pinBuffer.length >= 4) return;
+      pinBuffer += digit;
+      document.getElementById('pinError').textContent = '';
+      renderPinDots(false);
+      if (pinBuffer.length < 4) return;
+
+      const entered = pinBuffer;
+      pinBuffer = '';
+
+      if (pinMode === 'unlock') {
+        if (await sha256Hex(entered) === localStorage.getItem(PIN_HASH_KEY)) {
+          triggerUnlockBurst();
+        } else {
+          const dots = document.getElementById('pinDots');
+          dots.classList.remove('pin-shake');
+          void dots.offsetWidth;
+          dots.classList.add('pin-shake');
+          document.getElementById('pinError').textContent = "PIN-kod noto'g'ri";
+          setTimeout(() => renderPinDots(false), 180);
+        }
+      } else if (pinMode === 'setup') {
+        pinSetupFirst = entered;
+        pinMode = 'confirm';
+        document.getElementById('pinTitle').textContent = 'PIN-kodni tasdiqlang';
+        document.getElementById('pinSubtitle').textContent = 'Qayta kiriting';
+        setTimeout(() => renderPinDots(false), 140);
+      } else if (pinMode === 'confirm') {
+        if (entered === pinSetupFirst) {
+          localStorage.setItem(PIN_HASH_KEY, await sha256Hex(entered));
+          updatePinUIState();
+          triggerUnlockBurst();
+          showToast('PIN-kod saqlandi', 'shield-check');
+        } else {
+          pinMode = 'setup';
+          pinSetupFirst = '';
+          const dots = document.getElementById('pinDots');
+          dots.classList.remove('pin-shake');
+          void dots.offsetWidth;
+          dots.classList.add('pin-shake');
+          document.getElementById('pinTitle').textContent = 'Yangi PIN yarating';
+          document.getElementById('pinError').textContent = 'Kodlar mos kelmadi';
+          setTimeout(() => renderPinDots(false), 180);
+        }
+      }
+    }
+
+    // PWA
+    function initPWA() {
+      try {
+        const svgIcon = encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="44" fill="#06080F"/><rect x="34" y="52" width="124" height="88" rx="22" fill="#10B981"/><circle cx="132" cy="96" r="11" fill="#06080F"/></svg>`);
+        const blob = new Blob([JSON.stringify({
+          name: 'Hamyon — Shaxsiy Moliya',
+          short_name: 'Hamyon',
+          start_url: './',
+          display: 'standalone',
+          background_color: '#06080F',
+          theme_color: '#06080F',
+          icons: [{ src: `data:image/svg+xml,${svgIcon}`, sizes: '192x192', type: 'image/svg+xml' }]
+        })], { type: 'application/manifest+json' });
+        const link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = URL.createObjectURL(blob);
+        document.head.appendChild(link);
+      } catch (_) {}
+
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        const swBlob = new Blob([`
+          const CACHE = 'hamyon-v1-offline';
+          self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./'])).catch(() => {})); self.skipWaiting(); });
+          self.addEventListener('fetch', e => {
+            if (e.request.method !== 'GET') return;
+            e.respondWith(caches.match(e.request).then(cached => cached || fetch(e.request).then(res => {
+              const copy = res.clone();
+              caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {});
+              return res;
+            }).catch(() => cached)));
+          });
+        `], { type: 'application/javascript' });
+        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+      }
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        document.getElementById('pwaInstallBanner').classList.remove('hidden');
+        document.getElementById('pwaInstallBanner').classList.add('flex');
+      });
+
+      document.getElementById('pwaInstallBtn').addEventListener('click', async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        document.getElementById('pwaInstallBanner').classList.add('hidden');
+      });
+    }
+
+    // Data
+    function generateSampleTransactions() {
+      const now = new Date();
+      const daysAgo = (days, h, m) => {
+        const d = new Date(now);
+        d.setDate(now.getDate() - days);
+        d.setHours(h, m, 0, 0);
+        return d.toISOString();
+      };
+      return [
+        { id: 's-1', type: 'income', amount: 4500000, category: 'Oylik', note: 'Oylik maosh (namuna)', date: daysAgo(2, 10, 30) },
+        { id: 's-2', type: 'expense', amount: 145000, category: 'Oziq-ovqat', note: 'Supermarket (namuna)', date: daysAgo(0, 13, 15) },
+        { id: 's-3', type: 'expense', amount: 35000, category: 'Transport', note: 'Taksi (namuna)', date: daysAgo(0, 9, 10) },
+        { id: 's-4', type: 'expense', amount: 120000, category: 'Aloqa/Internet', note: 'Uy interneti (namuna)', date: daysAgo(1, 18, 40) },
+        { id: 's-5', type: 'expense', amount: 250000, category: "Ta'lim", note: 'Kurs (namuna)', date: daysAgo(3, 16, 0) }
+      ];
+    }
+
+    function loadTransactions() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw === null) {
+          transactions = generateSampleTransactions();
+          saveTransactions();
+        } else {
+          const parsed = JSON.parse(raw);
+          transactions = Array.isArray(parsed) ? parsed : [];
+        }
+      } catch (_) {
+        transactions = [];
+      }
+    }
+
+    function saveTransactions() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(transactions));
+    }
+
+    function filterByPeriod(list, period) {
+      if (period === 'all') return list;
+      const now = new Date();
+      const startToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      return list.filter(tx => {
+        const d = new Date(tx.date);
+        if (period === 'today') return d >= startToday;
+        if (period === 'week') {
+          const s = new Date(startToday);
+          s.setDate(startToday.getDate() - 6);
+          return d >= s;
+        }
+        return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
+      });
+    }
+
+    function renderGroupedListFragment(containerEl, list, emptyMsg) {
+      if (!list.length) {
+        containerEl.innerHTML = `
+          <div class="glass-group p-8 text-center">
+            <div class="w-11 h-11 mx-auto rounded-2xl flex items-center justify-center mb-2.5 border" style="background: var(--surface); border-color: var(--border);">
+              <i data-lucide="inbox" class="w-5 h-5" style="color: var(--text-secondary);"></i>
+            </div>
+            <p class="text-sm font-semibold">${emptyMsg}</p>
+            <p class="text-xs mt-1" style="color: var(--text-secondary);">"+" tugmasi bilan yangi yozuv qo'shing</p>
+          </div>
+        `;
+        refreshIcons();
+        return;
+      }
+
+      const sorted = [...list].sort((a, b) => new Date(b.date) - new Date(a.date));
+      const groups = {};
+      sorted.forEach(tx => {
+        const k = new Date(tx.date).toDateString();
+        (groups[k] = groups[k] || []).push(tx);
+      });
+
+      const frag = document.createDocumentFragment();
+      let rowIndex = 0;
+
+      Object.values(groups).forEach(items => {
+        const card = document.createElement('div');
+        card.className = 'glass-group p-3.5';
+
+        const header = document.createElement('p');
+        header.className = 'text-xs font-semibold px-1.5 pb-2.5';
+        header.style.color = 'var(--text-secondary)';
+        header.textContent = formatDateHeader(items[0].date);
+        card.appendChild(header);
+
+        const listWrap = document.createElement('div');
+        items.forEach(tx => {
+          const meta = getCategoryMeta(tx.type, tx.category);
+          const isIncome = tx.type === 'income';
+          const row = document.createElement('div');
+          row.dataset.id = tx.id;
+          row.className = 'tx-row anim-in cursor-pointer flex items-center justify-between gap-3 py-3 px-1.5';
+          row.style.setProperty('--i', String(rowIndex++));
+          row.innerHTML = `
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div class="tx-squircle" style="color: ${meta.color};">
+                <i data-lucide="${meta.icon}" class="w-5 h-5"></i>
+              </div>
+              <div class="min-w-0">
+                <p class="text-[15px] font-bold truncate leading-snug">${meta.label}</p>
+                <p class="text-xs truncate mt-0.5" style="color: var(--text-secondary);">
+                  ${tx.note ? `${escapeHtml(tx.note)} · ` : ''}${formatTime(tx.date)}
+                </p>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <p class="text-[15px] font-extrabold tabular-nums leading-snug" style="color: ${isIncome ? 'var(--income)' : 'var(--expense)'};">${isIncome ? '+' : '-'}${formatUZS(tx.amount)}</p>
+              <p class="text-[11px]" style="color: var(--text-secondary);">so'm</p>
+            </div>
+          `;
+          row.addEventListener('click', () => openDetailModal(tx.id));
+          listWrap.appendChild(row);
+        });
+
+        card.appendChild(listWrap);
+        frag.appendChild(card);
+      });
+
+      containerEl.replaceChildren(frag);
+      refreshIcons();
+    }
+
+    function renderHome() {
+      const periodList = filterByPeriod(transactions, homePeriod);
+      const q = document.getElementById('homeSearchInput').value.trim().toLowerCase();
+      const income = periodList.filter(t => t.type === 'income').reduce((s, t) => s + Number(t.amount), 0);
+      const expense = periodList.filter(t => t.type === 'expense').reduce((s, t) => s + Number(t.amount), 0);
+
+      document.getElementById('totalBalance').textContent = formatUZS(income - expense);
+      document.getElementById('totalIncome').textContent = `+${formatUZS(income)}`;
+      document.getElementById('totalExpense').textContent = `-${formatUZS(expense)}`;
+      document.getElementById('activePeriodBadge').textContent = PERIOD_LABELS[homePeriod];
+
+      const filtered = q
+        ? periodList.filter(t => (t.note || '').toLowerCase().includes(q) || (t.category || '').toLowerCase().includes(q))
+        : periodList;
+
+      renderGroupedListFragment(document.getElementById('homeTransactionsList'), filtered, "Bu davrda yozuvlar yo'q");
+      requestAnimationFrame(syncAllThumbs);
+    }
+
+    function renderChartsSmooth() {
+      const period = document.getElementById('statsPeriodSelect').value;
+      const expenses = filterByPeriod(transactions, period).filter(t => t.type === 'expense');
+      const totalExp = expenses.reduce((s, t) => s + Number(t.amount), 0);
+      document.getElementById('statsTotalExpenseBadge').textContent = `${formatUZS(totalExp)} so'm`;
+
+      const catTotals = {};
+      expenses.forEach(t => { catTotals[t.category] = (catTotals[t.category] || 0) + Number(t.amount); });
+      const sortedCats = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
+
+      const breakdownEl = document.getElementById('categoryBreakdownList');
+      const rootStyle = getComputedStyle(document.documentElement);
+      const chartBorder = rootStyle.getPropertyValue('--chart-border').trim() || '#06080F';
+      const gridLine = rootStyle.getPropertyValue('--grid-line').trim() || 'rgba(255,255,255,0.08)';
+      const textSec = rootStyle.getPropertyValue('--text-secondary').trim() || '#94A3B8';
+
+      const labels = sortedCats.map(([c]) => c);
+      const values = sortedCats.map(([, v]) => v);
+      const colors = sortedCats.map(([c]) => getCategoryMeta('expense', c).color);
+
+      if (!sortedCats.length) {
+        if (categoryChartInstance) { categoryChartInstance.destroy(); categoryChartInstance = null; }
+        document.getElementById('doughnutContainer').innerHTML = `<div class="w-full h-full flex items-center justify-center text-xs" style="color:var(--text-secondary);">Xarajatlar mavjud emas</div>`;
+        breakdownEl.innerHTML = '';
+      } else {
+        let canvas = document.getElementById('categoryChart');
+        if (!canvas) {
+          document.getElementById('doughnutContainer').innerHTML = '<canvas id="categoryChart"></canvas>';
+          canvas = document.getElementById('categoryChart');
+        }
+        if (!categoryChartInstance) {
+          categoryChartInstance = new Chart(canvas.getContext('2d'), {
+            type: 'doughnut',
+            data: { labels, datasets: [{ data: values, backgroundColor: colors, borderColor: chartBorder, borderWidth: 3, hoverOffset: 6 }] },
+            options: { responsive: true, maintainAspectRatio: true, cutout: '68%', animation: { duration: 320 }, plugins: { legend: { display: false } } }
+          });
+        } else {
+          categoryChartInstance.data.labels = labels;
+          categoryChartInstance.data.datasets[0].data = values;
+          categoryChartInstance.data.datasets[0].backgroundColor = colors;
+          categoryChartInstance.data.datasets[0].borderColor = chartBorder;
+          categoryChartInstance.update('none');
+        }
+
+        breakdownEl.innerHTML = sortedCats.map(([cat, amt]) => {
+          const meta = getCategoryMeta('expense', cat);
+          const pct = Math.round((amt / totalExp) * 100);
+          return `
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-xs">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="${meta.icon}" class="w-3.5 h-3.5" style="color:${meta.color};"></i>
+                  <span class="font-medium">${meta.label}</span>
+                  <span class="text-[10px]" style="color:var(--text-secondary);">${pct}%</span>
+                </div>
+                <span class="font-bold tabular-nums">${formatUZS(amt)} so'm</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full overflow-hidden" style="background:var(--border);">
+                <div class="h-full rounded-full" style="width:${pct}%; background:${meta.color};"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+        refreshIcons();
+      }
+
+      const labels7 = [], inc7 = [], exp7 = [];
+      const now = new Date();
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date(now);
+        d.setDate(now.getDate() - i);
+        labels7.push(`${d.getDate()}/${d.getMonth() + 1}`);
+        const dayStr = d.toDateString();
+        inc7.push(transactions.filter(t => t.type === 'income' && new Date(t.date).toDateString() === dayStr).reduce((s, t) => s + Number(t.amount), 0));
+        exp7.push(transactions.filter(t => t.type === 'expense' && new Date(t.date).toDateString() === dayStr).reduce((s, t) => s + Number(t.amount), 0));
+      }
+
+      const weekCanvas = document.getElementById('weeklyChart');
+      if (!weeklyChartInstance) {
+        weeklyChartInstance = new Chart(weekCanvas.getContext('2d'), {
+          type: 'bar',
+          data: {
+            labels: labels7,
+            datasets: [
+              { label: 'Kirim', data: inc7, backgroundColor: 'rgba(16, 185, 129, 0.82)', borderRadius: 6, maxBarThickness: 18 },
+              { label: 'Chiqim', data: exp7, backgroundColor: 'rgba(251, 113, 133, 0.82)', borderRadius: 6, maxBarThickness: 18 }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: { duration: 320 },
+            plugins: { legend: { labels: { color: textSec, font: { size: 11 } } } },
+            scales: {
+              x: { ticks: { color: textSec, font: { size: 10 } }, grid: { display: false } },
+              y: { ticks: { color: textSec, font: { size: 10 } }, grid: { color: gridLine } }
+            }
+          }
+        });
+      } else {
+        weeklyChartInstance.data.labels = labels7;
+        weeklyChartInstance.data.datasets[0].data = inc7;
+        weeklyChartInstance.data.datasets[1].data = exp7;
+        weeklyChartInstance.update('none');
+      }
+    }
+
+    function populateHistoryCategories() {
+      const sel = document.getElementById('historyCategoryFilter');
+      const allCats = [...new Set([...CATEGORIES.expense.map(c => c.id), ...CATEGORIES.income.map(c => c.id)])];
+      sel.innerHTML = `<option value="all">Barcha kategoriyalar</option>` + allCats.map(c => `<option value="${c}">${c}</option>`).join('');
+    }
+
+    function renderHistory() {
+      const q = document.getElementById('historySearchInput').value.trim().toLowerCase();
+      const type = document.getElementById('historyTypeFilter').value;
+      const cat = document.getElementById('historyCategoryFilter').value;
+      const fromVal = document.getElementById('historyDateFrom').value;
+      const toVal = document.getElementById('historyDateTo').value;
+
+      const filtered = transactions.filter(t => {
+        if (type !== 'all' && t.type !== type) return false;
+        if (cat !== 'all' && t.category !== cat) return false;
+        if (q && !(t.note || '').toLowerCase().includes(q) && !(t.category || '').toLowerCase().includes(q)) return false;
+        const d = new Date(t.date);
+        if (fromVal && d < new Date(fromVal + 'T00:00:00')) return false;
+        if (toVal && d > new Date(toVal + 'T23:59:59')) return false;
+        return true;
+      });
+
+      document.getElementById('historyCountBadge').textContent = `${filtered.length} ta yozuv`;
+      renderGroupedListFragment(document.getElementById('historyTransactionsList'), filtered, "Filtrga mos yozuvlar topilmadi");
+    }
+
+    function switchTab(nextTab) {
+      if (nextTab === currentTab && document.getElementById(`tab-${nextTab}`)?.classList.contains('is-active')) return;
+      const prevTab = currentTab;
+      const dirClass = TAB_ORDER.indexOf(nextTab) >= TAB_ORDER.indexOf(prevTab) ? 'tab-enter-next' : 'tab-enter-prev';
+
+      const prevEl = document.getElementById(`tab-${prevTab}`);
+      const nextEl = document.getElementById(`tab-${nextTab}`);
+      if (!nextEl) return;
+
+      currentTab = nextTab;
+      requestAnimationFrame(syncAllThumbs);
+
+      if (prevEl && prevEl !== nextEl) {
+        prevEl.classList.remove('is-active', 'tab-enter-next', 'tab-enter-prev');
+      }
+      nextEl.classList.remove('tab-enter-next', 'tab-enter-prev');
+      nextEl.classList.add('is-active');
+
+      requestAnimationFrame(() => {
+        nextEl.classList.add(dirClass);
+        const onEnd = () => {
+          nextEl.classList.remove('tab-enter-next', 'tab-enter-prev');
+          nextEl.style.willChange = 'auto';
+        };
+        nextEl.addEventListener('animationend', onEnd, { once: true });
+      });
+
+      clearTimeout(chartUpdateTimer);
+      if (nextTab === 'home') {
+        renderHome();
+      } else if (nextTab === 'stats') {
+        chartUpdateTimer = setTimeout(renderChartsSmooth, 180);
+      } else if (nextTab === 'history') {
+        chartUpdateTimer = setTimeout(renderHistory, 70);
+      }
+    }
+
+    // Add / Detail Modals
+    function renderCategoryGrid() {
+      const list = CATEGORIES[modalType];
+      if (!list.some(c => c.id === selectedCategory)) selectedCategory = list[0].id;
+      const grid = document.getElementById('categoryGrid');
+      grid.innerHTML = list.map(cat => {
+        const active = cat.id === selectedCategory;
+        return `
+          <button type="button" data-cat="${cat.id}" class="tap-scale flex flex-col items-center justify-center gap-1 py-2.5 px-1 rounded-2xl border text-[11px] font-medium"
+            style="background: var(--surface); border-color: ${active ? 'var(--accent)' : 'var(--border)'}; color: ${active ? 'var(--accent)' : 'var(--text-primary)'};">
+            <i data-lucide="${cat.icon}" class="w-4 h-4"></i>
+            <span class="truncate max-w-full">${cat.label}</span>
+          </button>
+        `;
+      }).join('');
+      refreshIcons();
+      grid.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => { selectedCategory = btn.dataset.cat; renderCategoryGrid(); });
+      });
+    }
+
+    function openAddModal() {
+      modalType = 'expense';
+      selectedCategory = CATEGORIES.expense[0].id;
+      document.getElementById('amountInput').value = '';
+      document.getElementById('noteInput').value = '';
+      document.getElementById('datetimeInput').value = toLocalDatetimeInputValue(new Date());
+      renderCategoryGrid();
+      const modal = document.getElementById('addModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      requestAnimationFrame(() => positionThumb('typeSegmented', 'typeThumb', 0));
+      setTimeout(() => document.getElementById('amountInput').focus(), 160);
+    }
+
+    function closeAddModal() {
+      document.getElementById('addModal').classList.add('hidden');
+      document.getElementById('addModal').classList.remove('flex');
+    }
+
+    function openDetailModal(id) {
+      const tx = transactions.find(t => t.id === id);
+      if (!tx) return;
+      activeDetailId = id;
+      const meta = getCategoryMeta(tx.type, tx.category);
+      const isIncome = tx.type === 'income';
+      const badge = document.getElementById('detailTypeBadge');
+      badge.textContent = isIncome ? 'Kirim' : 'Chiqim';
+      badge.style.background = 'var(--surface)';
+      badge.style.color = isIncome ? 'var(--income)' : 'var(--expense)';
+      document.getElementById('detailIconWrap').innerHTML = `<i data-lucide="${meta.icon}" class="w-7 h-7" style="color:${meta.color};"></i>`;
+      document.getElementById('detailCategory').textContent = meta.label;
+      const amtEl = document.getElementById('detailAmount');
+      amtEl.textContent = `${isIncome ? '+' : '-'}${formatUZS(tx.amount)} so'm`;
+      amtEl.style.color = isIncome ? 'var(--income)' : 'var(--expense)';
+      document.getElementById('detailNote').textContent = tx.note || '—';
+      document.getElementById('detailDate').textContent = `${formatDateHeader(tx.date)}, ${formatTime(tx.date)}`;
+      refreshIcons();
+      const modal = document.getElementById('detailModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDetailModal() {
+      activeDetailId = null;
+      document.getElementById('detailModal').classList.add('hidden');
+      document.getElementById('detailModal').classList.remove('flex');
+    }
+
+    function downloadFile(content, filename, type) {
+      const blob = new Blob([content], { type });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function playSplash(durationMs = 1100) {
+      const splash = document.getElementById('splashScreen');
+      splash.classList.remove('splash-exit');
+      refreshIcons();
+      setTimeout(() => {
+        splash.classList.add('splash-exit');
+        if (hasPin()) openPinScreen('unlock');
+      }, durationMs);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const today = new Date();
+      document.getElementById('headerDateLabel').textContent = `${today.getDate()}-${UZ_MONTHS[today.getMonth()]}, ${today.getFullYear()}`;
+
+      loadTransactions();
+      populateHistoryCategories();
+      updatePinUIState();
+      initPWA();
+
+      applyTheme(localStorage.getItem(THEME_KEY) || 'frosted');
+      renderHome();
+      requestAnimationFrame(syncAllThumbs);
+      playSplash(1100);
+
+      window.addEventListener('resize', () => requestAnimationFrame(syncAllThumbs));
+
+      document.querySelectorAll('.theme-chip').forEach(btn => {
+        btn.addEventListener('click', () => applyTheme(btn.dataset.themeChoice));
+      });
+
+      document.querySelectorAll('#bottomNav .liquid-seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.querySelectorAll('#periodSegmented .liquid-seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          homePeriod = btn.dataset.period;
+          renderHome();
+        });
+      });
+
+      document.getElementById('typeExpenseBtn').addEventListener('click', () => {
+        modalType = 'expense';
+        renderCategoryGrid();
+        positionThumb('typeSegmented', 'typeThumb', 0);
+      });
+      document.getElementById('typeIncomeBtn').addEventListener('click', () => {
+        modalType = 'income';
+        renderCategoryGrid();
+        positionThumb('typeSegmented', 'typeThumb', 1);
+      });
+
+      document.getElementById('homeSearchInput').addEventListener('input', renderHome);
+      document.getElementById('statsPeriodSelect').addEventListener('change', renderChartsSmooth);
+
+      ['historySearchInput','historyTypeFilter','historyCategoryFilter','historyDateFrom','historyDateTo']
+        .forEach(id => document.getElementById(id).addEventListener('input', renderHistory));
+
+      document.getElementById('resetHistoryFiltersBtn').addEventListener('click', () => {
+        ['historySearchInput','historyDateFrom','historyDateTo'].forEach(id => document.getElementById(id).value = '');
+        document.getElementById('historyTypeFilter').value = 'all';
+        document.getElementById('historyCategoryFilter').value = 'all';
+        renderHistory();
+      });
+
+      document.getElementById('exportJsonBtn').addEventListener('click', () => {
+        downloadFile(JSON.stringify(transactions, null, 2), `hamyon-${new Date().toISOString().slice(0,10)}.json`, 'application/json');
+        showToast('JSON yuklab olindi', 'file-json');
+      });
+      document.getElementById('exportCsvBtn').addEventListener('click', () => {
+        const rows = [['Sana','Tur','Kategoriya','Summa','Izoh'], ...transactions.map(t => [
+          new Date(t.date).toLocaleString('uz-UZ'), t.type === 'income' ? 'Kirim' : 'Chiqim', t.category, t.amount, `"${String(t.note||'').replace(/"/g,'""')}"`
+        ])];
+        downloadFile('\uFEFF' + rows.map(r => r.join(',')).join('\n'), `hamyon-${new Date().toISOString().slice(0,10)}.csv`, 'text/csv;charset=utf-8;');
+        showToast('CSV yuklab olindi', 'file-spreadsheet');
+      });
+      document.getElementById('importJsonInput').addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            if (!Array.isArray(parsed)) throw new Error();
+            transactions = parsed;
+            saveTransactions();
+            renderHome();
+            if (currentTab === 'stats') renderChartsSmooth();
+            if (currentTab === 'history') renderHistory();
+            showToast("Ma'lumotlar tiklandi", 'upload');
+          } catch (_) {
+            showToast("Fayl formati noto'g'ri", 'alert-circle');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('fabAddBtn').addEventListener('click', openAddModal);
+      document.getElementById('closeAddModalBtn').addEventListener('click', closeAddModal);
+      document.getElementById('addModal').addEventListener('click', e => { if (e.target.id === 'addModal') closeAddModal(); });
+
+      document.getElementById('amountInput').addEventListener('input', e => {
+        const digits = e.target.value.replace(/\D/g, '');
+        e.target.value = digits ? formatUZS(digits) : '';
+      });
+
+      document.getElementById('transactionForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const rawAmount = Number(document.getElementById('amountInput').value.replace(/\D/g, ''));
+        if (!rawAmount) return showToast('Summani kiriting', 'alert-circle');
+        const dtVal = document.getElementById('datetimeInput').value;
+        transactions.unshift({
+          id: 'tx-' + Date.now(),
+          type: modalType,
+          amount: rawAmount,
+          category: selectedCategory,
+          note: document.getElementById('noteInput').value.trim(),
+          date: dtVal ? new Date(dtVal).toISOString() : new Date().toISOString()
+        });
+        saveTransactions();
+        closeAddModal();
+        renderHome();
+        if (currentTab === 'stats') renderChartsSmooth();
+        if (currentTab === 'history') renderHistory();
+        showToast('Saqlandi', 'check-circle-2');
+      });
+
+      document.getElementById('closeDetailModalBtn').addEventListener('click', closeDetailModal);
+      document.getElementById('detailModal').addEventListener('click', e => { if (e.target.id === 'detailModal') closeDetailModal(); });
+      document.getElementById('deleteFromDetailBtn').addEventListener('click', () => {
+        if (!activeDetailId) return;
+        transactions = transactions.filter(t => t.id !== activeDetailId);
+        saveTransactions();
+        closeDetailModal();
+        renderHome();
+        if (currentTab === 'stats') renderChartsSmooth();
+        if (currentTab === 'history') renderHistory();
+        showToast("O'chirildi", 'trash-2');
+      });
+
+      const settingsModal = document.getElementById('settingsModal');
+      document.getElementById('openSettingsBtn').addEventListener('click', () => {
+        updatePinUIState();
+        settingsModal.classList.remove('hidden');
+        settingsModal.classList.add('flex');
+      });
+      document.getElementById('closeSettingsModalBtn').addEventListener('click', () => {
+        settingsModal.classList.add('hidden');
+        settingsModal.classList.remove('flex');
+      });
+      settingsModal.addEventListener('click', e => {
+        if (e.target.id === 'settingsModal') { settingsModal.classList.add('hidden'); settingsModal.classList.remove('flex'); }
+      });
+
+      document.getElementById('replaySplashBtn').addEventListener('click', () => {
+        settingsModal.classList.add('hidden');
+        settingsModal.classList.remove('flex');
+        playSplash(1100);
+      });
+      document.getElementById('loadSamplesBtn').addEventListener('click', () => {
+        transactions = [...generateSampleTransactions(), ...transactions];
+        saveTransactions();
+        settingsModal.classList.add('hidden');
+        settingsModal.classList.remove('flex');
+        renderHome();
+        if (currentTab === 'stats') renderChartsSmooth();
+        if (currentTab === 'history') renderHistory();
+        showToast('Namunalar yuklandi', 'sparkles');
+      });
+      document.getElementById('clearAllDataBtn').addEventListener('click', () => {
+        transactions = [];
+        saveTransactions();
+        settingsModal.classList.add('hidden');
+        settingsModal.classList.remove('flex');
+        renderHome();
+        if (currentTab === 'stats') renderChartsSmooth();
+        if (currentTab === 'history') renderHistory();
+        showToast("Ma'lumotlar tozalandi", 'trash-2');
+      });
+
+      document.getElementById('lockNowBtn').addEventListener('click', () => openPinScreen('unlock'));
+      document.getElementById('pinEnableChangeBtn').addEventListener('click', () => {
+        settingsModal.classList.add('hidden');
+        settingsModal.classList.remove('flex');
+        openPinScreen('setup');
+      });
+      document.getElementById('pinDisableBtn').addEventListener('click', () => {
+        localStorage.removeItem(PIN_HASH_KEY);
+        updatePinUIState();
+        showToast("PIN-kod o'chirildi", 'shield-off');
+      });
+      document.querySelectorAll('.pin-key').forEach(btn => btn.addEventListener('click', () => handlePinDigit(btn.dataset.pin)));
+      document.getElementById('pinBackspaceBtn').addEventListener('click', () => {
+        pinBuffer = pinBuffer.slice(0, -1);
+        renderPinDots(false);
+      });
+      document.getElementById('pinCancelBtn').addEventListener('click', () => {
+        if (pinMode === 'setup' || pinMode === 'confirm') closePinScreen();
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && hasPin()) openPinScreen('unlock');
+      });
+    });
+  </script>
+</body>
+</html>
